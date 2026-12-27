@@ -1,0 +1,3019 @@
+{
+ "fixture_version": 1,
+ "spec": "docs/milestones/m4b1a-contract.md section 5 and amendments A1, A2",
+ "cases": [
+  {
+   "name": "identical_cuda",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": true,
+    "incompatible": [],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "identical_cpu",
+   "note": "not_applicable on both sides is compatible",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": false,
+      "cuda_toolkit_version": "not_applicable",
+      "cuda_architectures_requested": "not_applicable",
+      "ggml_system_info": "CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "not_applicable",
+      "detail": "not_applicable",
+      "cuda_device": "not_applicable",
+      "nvml_index": "not_applicable",
+      "pci_bus_id": "not_applicable",
+      "name": "not_applicable",
+      "uuid": "not_applicable",
+      "memory_total_bytes": "not_applicable",
+      "compute_capability": "not_applicable",
+      "driver_version": "not_applicable",
+      "cuda_driver_version": "not_applicable",
+      "cuda_runtime_version": "not_applicable"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cpu",
+     "cuda_compiled": false,
+     "offload": "none",
+     "offloaded_layers": 0,
+     "offloadable_layers": 37,
+     "gpu_device": "not_applicable",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": false,
+     "flash_attention_resolved": false
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": false,
+      "cuda_toolkit_version": "not_applicable",
+      "cuda_architectures_requested": "not_applicable",
+      "ggml_system_info": "CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "not_applicable",
+      "detail": "not_applicable",
+      "cuda_device": "not_applicable",
+      "nvml_index": "not_applicable",
+      "pci_bus_id": "not_applicable",
+      "name": "not_applicable",
+      "uuid": "not_applicable",
+      "memory_total_bytes": "not_applicable",
+      "compute_capability": "not_applicable",
+      "driver_version": "not_applicable",
+      "cuda_driver_version": "not_applicable",
+      "cuda_runtime_version": "not_applicable"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cpu",
+     "cuda_compiled": false,
+     "offload": "none",
+     "offloaded_layers": 0,
+     "offloadable_layers": 37,
+     "gpu_device": "not_applicable",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": false,
+     "flash_attention_resolved": false
+    }
+   },
+   "expected": {
+    "compatible": true,
+    "incompatible": [],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "gpu_uuid_changed",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-a0aa8fda-7087-5d95-70b4-1db5b74e46b0",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": true,
+    "incompatible": [],
+    "recorded_changes": [
+     "environment.gpu.uuid"
+    ]
+   }
+  },
+  {
+   "name": "uuid_pci_index_kernel_memory_changed",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 1,
+      "pci_bus_id": "00000000:00:05.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-x",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818000,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.160+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": true,
+    "incompatible": [],
+    "recorded_changes": [
+     "environment.gpu.nvml_index",
+     "environment.gpu.pci_bus_id",
+     "environment.gpu.uuid",
+     "environment.host.kernel_release",
+     "environment.host.total_memory_bytes"
+    ]
+   }
+  },
+  {
+   "name": "different_gpu_model",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "NVIDIA L4",
+      "uuid": "GPU-l4",
+      "memory_total_bytes": 24152899584,
+      "compute_capability": "8.9",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.gpu.compute_capability",
+      "kind": "different"
+     },
+     {
+      "field": "environment.gpu.memory_total_bytes",
+      "kind": "different"
+     },
+     {
+      "field": "environment.gpu.name",
+      "kind": "different"
+     }
+    ],
+    "recorded_changes": [
+     "environment.gpu.uuid"
+    ]
+   }
+  },
+  {
+   "name": "different_driver",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.95.05",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.gpu.driver_version",
+      "kind": "different"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "different_cuda_runtime",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.1"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.gpu.cuda_runtime_version",
+      "kind": "different"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "different_cuda_driver_version",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.1",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.gpu.cuda_driver_version",
+      "kind": "different"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "different_binary_hash",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.executable.sha256",
+      "kind": "different"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "different_build_system_info",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX2 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.build.ggml_system_info",
+      "kind": "different"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "different_host_cpu",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "logical_cpus": 8,
+      "usable_cpus": 8,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.host.cpu_model",
+      "kind": "different"
+     },
+     {
+      "field": "environment.host.logical_cpus",
+      "kind": "different"
+     },
+     {
+      "field": "environment.host.usable_cpus",
+      "kind": "different"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "resolved_execution_partial_offload",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "partial",
+     "offloaded_layers": 30,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "resolved_execution.offload",
+      "kind": "different"
+     },
+     {
+      "field": "resolved_execution.offloaded_layers",
+      "kind": "different"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "resolved_flash_attention_and_kv",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "q8_0",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": false
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "resolved_execution.flash_attention_resolved",
+      "kind": "different"
+     },
+     {
+      "field": "resolved_execution.kv_cache_type",
+      "kind": "different"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "missing_driver_current",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.gpu.driver_version",
+      "kind": "missing"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "null_driver_both",
+   "note": "null on both sides is never compatible",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": null,
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": null,
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.gpu.driver_version",
+      "kind": "missing"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "executable_unavailable_both",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "unavailable",
+      "detail": "cannot read /proc/self/exe",
+      "sha256": null,
+      "size_bytes": null
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "unavailable",
+      "detail": "cannot read /proc/self/exe",
+      "sha256": null,
+      "size_bytes": null
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.executable.sha256",
+      "kind": "missing"
+     },
+     {
+      "field": "environment.executable.status",
+      "kind": "unavailable"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "gpu_unavailable_current",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "unavailable",
+      "detail": "NVML not loadable",
+      "cuda_device": "CUDA0",
+      "nvml_index": null,
+      "pci_bus_id": null,
+      "name": null,
+      "uuid": null,
+      "memory_total_bytes": null,
+      "compute_capability": null,
+      "driver_version": null,
+      "cuda_driver_version": null,
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.gpu.compute_capability",
+      "kind": "missing"
+     },
+     {
+      "field": "environment.gpu.cuda_driver_version",
+      "kind": "missing"
+     },
+     {
+      "field": "environment.gpu.driver_version",
+      "kind": "missing"
+     },
+     {
+      "field": "environment.gpu.memory_total_bytes",
+      "kind": "missing"
+     },
+     {
+      "field": "environment.gpu.name",
+      "kind": "missing"
+     },
+     {
+      "field": "environment.gpu.status",
+      "kind": "unavailable"
+     }
+    ],
+    "recorded_changes": [
+     "environment.gpu.nvml_index",
+     "environment.gpu.pci_bus_id",
+     "environment.gpu.uuid"
+    ]
+   }
+  },
+  {
+   "name": "missing_environment_section_recorded",
+   "note": "a legacy document without environment is never compatible",
+   "recorded": {
+    "environment": null,
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment",
+      "kind": "missing"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "cuda_vs_cpu_backend",
+   "note": "",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": false,
+      "cuda_toolkit_version": "not_applicable",
+      "cuda_architectures_requested": "not_applicable",
+      "ggml_system_info": "CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "not_applicable",
+      "detail": "not_applicable",
+      "cuda_device": "not_applicable",
+      "nvml_index": "not_applicable",
+      "pci_bus_id": "not_applicable",
+      "name": "not_applicable",
+      "uuid": "not_applicable",
+      "memory_total_bytes": "not_applicable",
+      "compute_capability": "not_applicable",
+      "driver_version": "not_applicable",
+      "cuda_driver_version": "not_applicable",
+      "cuda_runtime_version": "not_applicable"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cpu",
+     "cuda_compiled": false,
+     "offload": "none",
+     "offloaded_layers": 0,
+     "offloadable_layers": 37,
+     "gpu_device": "not_applicable",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": false,
+     "flash_attention_resolved": false
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.build.cuda_architectures_requested",
+      "kind": "different"
+     },
+     {
+      "field": "environment.build.cuda_compiled",
+      "kind": "different"
+     },
+     {
+      "field": "environment.build.cuda_toolkit_version",
+      "kind": "different"
+     },
+     {
+      "field": "environment.build.ggml_system_info",
+      "kind": "different"
+     },
+     {
+      "field": "environment.gpu.compute_capability",
+      "kind": "different"
+     },
+     {
+      "field": "environment.gpu.cuda_device",
+      "kind": "different"
+     },
+     {
+      "field": "environment.gpu.cuda_driver_version",
+      "kind": "different"
+     },
+     {
+      "field": "environment.gpu.cuda_runtime_version",
+      "kind": "different"
+     },
+     {
+      "field": "environment.gpu.driver_version",
+      "kind": "different"
+     },
+     {
+      "field": "environment.gpu.memory_total_bytes",
+      "kind": "different"
+     },
+     {
+      "field": "environment.gpu.name",
+      "kind": "different"
+     },
+     {
+      "field": "environment.gpu.status",
+      "kind": "different"
+     },
+     {
+      "field": "resolved_execution.backend",
+      "kind": "different"
+     },
+     {
+      "field": "resolved_execution.cuda_compiled",
+      "kind": "different"
+     },
+     {
+      "field": "resolved_execution.flash_attention_resolved",
+      "kind": "different"
+     },
+     {
+      "field": "resolved_execution.gpu_device",
+      "kind": "different"
+     },
+     {
+      "field": "resolved_execution.kv_cache_offloaded",
+      "kind": "different"
+     },
+     {
+      "field": "resolved_execution.offload",
+      "kind": "different"
+     },
+     {
+      "field": "resolved_execution.offloaded_layers",
+      "kind": "different"
+     }
+    ],
+    "recorded_changes": [
+     "environment.gpu.nvml_index",
+     "environment.gpu.pci_bus_id",
+     "environment.gpu.uuid"
+    ]
+   }
+  },
+  {
+   "name": "cuda_backend_gpu_not_applicable_both",
+   "note": "A2: a CUDA-backend run must have gpu.status available",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "not_applicable",
+      "detail": "not_applicable",
+      "cuda_device": "not_applicable",
+      "nvml_index": "not_applicable",
+      "pci_bus_id": "not_applicable",
+      "name": "not_applicable",
+      "uuid": "not_applicable",
+      "memory_total_bytes": "not_applicable",
+      "compute_capability": "not_applicable",
+      "driver_version": "not_applicable",
+      "cuda_driver_version": "not_applicable",
+      "cuda_runtime_version": "not_applicable"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "not_applicable",
+      "detail": "not_applicable",
+      "cuda_device": "not_applicable",
+      "nvml_index": "not_applicable",
+      "pci_bus_id": "not_applicable",
+      "name": "not_applicable",
+      "uuid": "not_applicable",
+      "memory_total_bytes": "not_applicable",
+      "compute_capability": "not_applicable",
+      "driver_version": "not_applicable",
+      "cuda_driver_version": "not_applicable",
+      "cuda_runtime_version": "not_applicable"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.gpu.status",
+      "kind": "unavailable"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "executable_not_applicable_both",
+   "note": "A2: executable.status must be available on both sides",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "not_applicable",
+      "detail": "",
+      "sha256": "not_applicable",
+      "size_bytes": null
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "not_applicable",
+      "detail": "",
+      "sha256": "not_applicable",
+      "size_bytes": null
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.executable.status",
+      "kind": "unavailable"
+     }
+    ],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "number_int_vs_float_equal",
+   "note": "A2: JSON numbers compare by value",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360.0,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": true,
+    "incompatible": [],
+    "recorded_changes": []
+   }
+  },
+  {
+   "name": "bool_vs_number",
+   "note": "A2: a boolean never equals a number",
+   "recorded": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": false,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "current": {
+    "environment": {
+     "fingerprint_version": 1,
+     "executable": {
+      "status": "available",
+      "detail": "/proc/self/exe",
+      "sha256": "402be0be24f7d184c3fc6987b7bcff570d915207636d344910aeabac88cb0ee7",
+      "size_bytes": 66887776
+     },
+     "build": {
+      "source_revision": "fc6e16c7ab7206777325b1162a89814cd0f6e5e1",
+      "source_dirty": 0,
+      "llama_cpp_revision": "7b923e60af99239b876f33c192b736623ab573cf",
+      "build_type": "Release",
+      "compiler": "GNU 13.3.0",
+      "cuda_compiled": true,
+      "cuda_toolkit_version": "13.0.88",
+      "cuda_architectures_requested": "native",
+      "ggml_system_info": "CUDA : ARCHS = 750 | USE_GRAPHS = 1 | CPU : AVX512 = 1 | "
+     },
+     "gpu": {
+      "status": "available",
+      "detail": "nvml",
+      "cuda_device": "CUDA0",
+      "nvml_index": 0,
+      "pci_bus_id": "00000000:00:04.0",
+      "name": "Tesla T4",
+      "uuid": "GPU-bbed6fe7-b298-865c-e6cf-a6e7400b32c3",
+      "memory_total_bytes": 16106127360,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07",
+      "cuda_driver_version": "13.0",
+      "cuda_runtime_version": "13.0"
+     },
+     "host": {
+      "architecture": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cpus": 2,
+      "usable_cpus": 2,
+      "total_memory_bytes": 13605818368,
+      "os_name": "Linux",
+      "os_distribution": "Ubuntu 24.04.5 LTS",
+      "kernel_release": "6.6.159+"
+     }
+    },
+    "resolved_execution": {
+     "backend": "cuda",
+     "cuda_compiled": true,
+     "offload": "full",
+     "offloaded_layers": 37,
+     "offloadable_layers": 37,
+     "gpu_device": "CUDA0",
+     "kv_cache_type": "f16",
+     "kv_cache_offloaded": true,
+     "flash_attention_resolved": true
+    }
+   },
+   "expected": {
+    "compatible": false,
+    "incompatible": [
+     {
+      "field": "environment.build.source_dirty",
+      "kind": "different"
+     }
+    ],
+    "recorded_changes": []
+   }
+  }
+ ]
+}
