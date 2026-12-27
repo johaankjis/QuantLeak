@@ -1,0 +1,45 @@
+{
+  "version": 5,
+  "cmakeMinimumRequired": { "major": 3, "minor": 24, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "cpu-release",
+      "displayName": "CPU, Release",
+      "description": "CPU-only build. Needs no CUDA toolkit.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-cpu-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "QUANTLEAK_ENABLE_CUDA": "OFF"
+      }
+    },
+    {
+      "name": "cuda-release",
+      "displayName": "CUDA, Release",
+      "description": "CPU and CUDA backends, built for the GPU of this machine. See docs/cuda.md.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-cuda-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "QUANTLEAK_ENABLE_CUDA": "ON",
+        "QUANTLEAK_CUDA_ARCHITECTURES": "native"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "cpu-release", "configurePreset": "cpu-release" },
+    { "name": "cuda-release", "configurePreset": "cuda-release" }
+  ],
+  "testPresets": [
+    {
+      "name": "cpu-release",
+      "configurePreset": "cpu-release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "cuda-release",
+      "configurePreset": "cuda-release",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

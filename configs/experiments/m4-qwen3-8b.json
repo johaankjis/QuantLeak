@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "protocol": "docs/experiments/m4-protocol.md",
+  "models": [
+    {
+      "id": "qwen3-8b-q4_k_m",
+      "file": "Qwen3-8B-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+      "size_bytes": 5027783488
+    },
+    {
+      "id": "qwen3-8b-q5_k_m",
+      "file": "Qwen3-8B-Q5_K_M.gguf",
+      "quantization": "Q5_K_M",
+      "sha256": "068bae163faa96ad48032daf4e071a6a28fe67d8dcc95367609c2ff165e52738",
+      "size_bytes": 5851112224
+    },
+    {
+      "id": "qwen3-8b-q8_0",
+      "file": "Qwen3-8B-Q8_0.gguf",
+      "quantization": "Q8_0",
+      "sha256": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6",
+      "size_bytes": 8709518112
+    }
+  ],
+  "execution": {
+    "backend": "cuda",
+    "gpu_layers": "all"
+  },
+  "common": {
+    "seed": 42,
+    "trials": 100,
+    "context_length": 4096,
+    "max_tokens": 64,
+    "threads": 4,
+    "trial_timeout_seconds": 600
+  },
+  "runs": [
+    {
+      "id": "R1",
+      "suite": "all",
+      "modes": "all",
+      "drift_turns": 6
+    },
+    {
+      "id": "R2",
+      "suite": "state_drift",
+      "modes": "clean",
+      "drift_turns": 14
+    }
+  ],
+  "order_seed": 42,
+  "name": "m4-qwen3-8b"
+}
