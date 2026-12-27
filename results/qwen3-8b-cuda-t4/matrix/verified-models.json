@@ -1,0 +1,17 @@
+{
+  "/content/quantleak_work/models/Qwen3-8B-Q5_K_M.gguf": {
+    "size": 5851112224,
+    "mtime_ns": 1798316302604521194,
+    "sha256": "068bae163faa96ad48032daf4e071a6a28fe67d8dcc95367609c2ff165e52738"
+  },
+  "/content/quantleak_work/models/Qwen3-8B-Q4_K_M.gguf": {
+    "size": 5027783488,
+    "mtime_ns": 1798316200758799830,
+    "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+  },
+  "/content/quantleak_work/models/Qwen3-8B-Q8_0.gguf": {
+    "size": 8709518112,
+    "mtime_ns": 1798316442037199360,
+    "sha256": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6"
+  }
+}

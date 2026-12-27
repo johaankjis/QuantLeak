@@ -1,0 +1,975 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantleak.local/schemas/reliability-result-v1.schema.json",
+  "title": "QuantLeak Reliability Result v1",
+  "description": "Normative schema for QuantLeak 1.x reliability experiment result documents. Minor versions may add fields, so unknown properties are allowed.",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "suite_version",
+    "run_state",
+    "quantleak",
+    "llama_cpp",
+    "started_at",
+    "updated_at",
+    "completed_at",
+    "model",
+    "hardware",
+    "operating_system",
+    "backend",
+    "configuration",
+    "plan",
+    "summary",
+    "trials"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "enum": ["quantleak-reliability-result"]
+    },
+    "environment": { "$ref": "#/$defs/environment" },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+    },
+    "suite_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "run_state": {
+      "type": "string",
+      "enum": ["incomplete", "complete"]
+    },
+    "quantleak": {
+      "type": "object",
+      "required": ["version", "git_revision", "git_dirty", "compiler", "build_type"],
+      "additionalProperties": true,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "git_revision": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "git_dirty": {
+          "type": ["boolean", "null"]
+        },
+        "compiler": {
+          "type": "string",
+          "minLength": 1
+        },
+        "build_type": {
+          "type": "string"
+        }
+      }
+    },
+    "llama_cpp": {
+      "type": "object",
+      "required": ["revision"],
+      "additionalProperties": true,
+      "properties": {
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "started_at": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "updated_at": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "completed_at": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/utc_timestamp" }
+      ]
+    },
+    "model": {
+      "type": "object",
+      "required": ["filename", "size_bytes", "sha256", "name", "architecture", "quantization"],
+      "additionalProperties": true,
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^/\\\\]+$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "name": {
+          "type": ["string", "null"]
+        },
+        "architecture": {
+          "type": ["string", "null"]
+        },
+        "quantization": {
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "required": [
+        "architecture",
+        "cpu_model",
+        "physical_cores",
+        "logical_cpus",
+        "usable_cpus",
+        "total_memory_bytes",
+        "available_memory_bytes",
+        "load_average_1m"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "architecture": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cpu_model": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "physical_cores": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "logical_cpus": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "usable_cpus": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "total_memory_bytes": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "available_memory_bytes": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "load_average_1m": {
+          "type": ["number", "null"],
+          "minimum": 0
+        }
+      }
+    },
+    "operating_system": {
+      "type": "object",
+      "required": ["name", "distribution", "kernel_release"],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "distribution": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "kernel_release": {
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      }
+    },
+    "backend": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/backend" }
+      ]
+    },
+    "checkpoint": {"type": "object", "required": ["experiment_id", "identity", "completed_trial_ids", "trials_sha256"], "properties": {"experiment_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "identity": {"type": "object", "required": ["model_sha256", "git_revision", "git_dirty", "llama_revision", "build_type", "cuda_compiled", "suite_version", "fixture_version", "configuration"], "properties": {"model_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "git_revision": {"type": ["string", "null"]}, "git_dirty": {"type": ["boolean", "null"]}, "llama_revision": {"type": "string"}, "build_type": {"type": "string"}, "cuda_compiled": {"type": "boolean"}, "environment": {"type": "object"}, "suite_version": {"type": "string"}, "fixture_version": {"type": "string"}, "configuration": {"type": "object", "required": ["tests", "modes", "trials", "seed", "context_length", "max_tokens", "threads", "drift_turns", "trial_timeout_seconds", "execution"], "properties": {"execution": {"$ref": "#/$defs/execution_options"}}}}}, "completed_trial_ids": {"type": "array", "items": {"type": "string", "minLength": 1}}, "trials_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "resolved_execution": {"type": ["object", "null"], "required": ["backend", "cuda_compiled", "offload", "offloaded_layers", "offloadable_layers", "gpu_device", "kv_cache_type", "kv_cache_offloaded", "flash_attention_resolved"]}, "environment_segments": {"type": "array", "items": {"type": "object", "required": ["started_at", "environment", "first_trial_index", "changes"], "properties": {"started_at": {"$ref": "#/$defs/utc_timestamp"}, "environment": {"$ref": "#/$defs/environment"}, "first_trial_index": {"type": "integer", "minimum": 0}, "changes": {"type": "array", "items": {"type": "object", "required": ["field", "recorded", "current"], "properties": {"field": {"type": "string"}}}}}}}}},
+    "configuration": {
+      "type": "object",
+      "required": [
+        "tests",
+        "modes",
+        "trials",
+        "seed",
+        "context_length",
+        "max_tokens",
+        "threads",
+        "drift_turns",
+        "trial_timeout_seconds",
+        "sampling",
+        "reproduction_command"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "execution": { "$ref": "#/$defs/execution_options" },
+        "tests": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/test_name" }
+        },
+        "modes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/isolation_mode" }
+        },
+        "trials": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967294
+        },
+        "context_length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32768
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32768
+        },
+        "threads": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 512
+        },
+        "drift_turns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 14
+        },
+        "trial_timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "sampling": {
+          "type": "object",
+          "required": ["top_k", "top_p", "temperature", "sampler_scope"],
+          "additionalProperties": true,
+          "properties": {
+            "top_k": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "top_p": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "temperature": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sampler_scope": {
+              "type": "string",
+              "enum": ["turn"]
+            }
+          }
+        },
+        "reproduction_command": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "required": ["combinations", "skipped"],
+      "additionalProperties": true,
+      "properties": {
+        "combinations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/planned_combination" }
+        },
+        "skipped": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/skipped_combination" }
+        }
+      }
+    },
+    "summary": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/combination_summary" }
+    },
+    "trials": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/trial_record" }
+    }
+  },
+  "$defs": {
+    "environment": {
+      "description": "M4B.1a environment fingerprint (schema 1.2.0). Null is missing metadata; not_applicable is a CPU build or CPU run.",
+      "type": "object",
+      "required": ["fingerprint_version", "executable", "build", "gpu", "host"],
+      "additionalProperties": true,
+      "properties": {
+        "fingerprint_version": { "type": "integer", "enum": [1] },
+        "executable": {
+          "type": "object",
+          "required": ["status", "detail", "sha256", "size_bytes"],
+          "additionalProperties": true,
+          "properties": {
+            "status": { "type": "string", "enum": ["available", "unavailable"] },
+            "detail": { "type": "string" },
+            "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+            "size_bytes": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        },
+        "build": {
+          "type": "object",
+          "required": ["source_revision", "source_dirty", "llama_cpp_revision", "build_type", "compiler", "cuda_compiled", "cuda_toolkit_version", "cuda_architectures_requested", "ggml_system_info"],
+          "additionalProperties": true,
+          "properties": {
+            "source_revision": { "type": ["string", "null"] },
+            "source_dirty": { "type": ["boolean", "null"] },
+            "llama_cpp_revision": { "type": ["string", "null"] },
+            "build_type": { "type": ["string", "null"] },
+            "compiler": { "type": ["string", "null"] },
+            "cuda_compiled": { "type": "boolean" },
+            "cuda_toolkit_version": { "type": ["string", "null"] },
+            "cuda_architectures_requested": { "type": ["string", "null"] },
+            "ggml_system_info": { "type": ["string", "null"] }
+          }
+        },
+        "gpu": {
+          "type": "object",
+          "required": ["status", "detail", "cuda_device", "nvml_index", "pci_bus_id", "name", "uuid", "memory_total_bytes", "compute_capability", "driver_version", "cuda_driver_version", "cuda_runtime_version"],
+          "additionalProperties": true,
+          "properties": {
+            "status": { "type": "string", "enum": ["available", "unavailable", "not_applicable"] },
+            "detail": { "type": ["string", "null"] },
+            "cuda_device": { "type": ["string", "null"] },
+            "nvml_index": { "type": ["integer", "string", "null"], "minimum": 0, "pattern": "^not_applicable$" },
+            "pci_bus_id": { "type": ["string", "null"], "pattern": "^([0-9a-f]{8}:[0-9a-f]{2}:[0-9a-f]{2}\\.[0-7]|not_applicable)$" },
+            "name": { "type": ["string", "null"] },
+            "uuid": { "type": ["string", "null"] },
+            "memory_total_bytes": { "type": ["integer", "string", "null"], "minimum": 0, "pattern": "^not_applicable$" },
+            "compute_capability": { "type": ["string", "null"], "pattern": "^([0-9]+\\.[0-9]+|not_applicable)$" },
+            "driver_version": { "type": ["string", "null"] },
+            "cuda_driver_version": { "type": ["string", "null"], "pattern": "^([0-9]+\\.[0-9]+|not_applicable)$" },
+            "cuda_runtime_version": { "type": ["string", "null"], "pattern": "^([0-9]+\\.[0-9]+|not_applicable)$" }
+          }
+        },
+        "host": {
+          "type": "object",
+          "required": ["architecture", "cpu_model", "logical_cpus", "usable_cpus", "total_memory_bytes", "os_name", "os_distribution", "kernel_release"],
+          "additionalProperties": true,
+          "properties": {
+            "architecture": { "type": ["string", "null"] },
+            "cpu_model": { "type": ["string", "null"] },
+            "logical_cpus": { "type": ["integer", "null"], "minimum": 0 },
+            "usable_cpus": { "type": ["integer", "null"], "minimum": 0 },
+            "total_memory_bytes": { "type": ["integer", "null"], "minimum": 0 },
+            "os_name": { "type": ["string", "null"] },
+            "os_distribution": { "type": ["string", "null"] },
+            "kernel_release": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "execution_options": {"type": "object", "required": ["backend", "gpu_layers", "main_gpu", "flash_attention"], "properties": {"backend": {"type": "string", "enum": ["cpu", "cuda"]}, "gpu_layers": {"oneOf": [{"type": "null"}, {"type": "integer", "minimum": 0}, {"type": "string", "enum": ["all"]}]}, "main_gpu": {"type": "integer", "minimum": 0}, "flash_attention": {"type": "string", "enum": ["auto", "enabled", "disabled"]}}},
+    "execution_device": {"type": "object", "required": ["name", "description", "type", "memory_total_bytes", "memory_free_before_load_bytes", "memory_free_after_load_bytes"], "properties": {"name": {"type": "string"}, "description": {"type": "string"}, "type": {"type": "string"}, "memory_total_bytes": {"type": ["integer", "null"], "minimum": 0}, "memory_free_before_load_bytes": {"type": ["integer", "null"], "minimum": 0}, "memory_free_after_load_bytes": {"type": ["integer", "null"], "minimum": 0}}},
+    "execution_report": {"type": "object", "required": ["requested", "backend", "cuda_compiled", "model_layers", "offloadable_layers", "offloaded_layers", "offload", "gpu_device", "kv_cache_offloaded", "flash_attention_resolved", "kv_cache_type", "offload_evidence", "devices"], "properties": {"requested": {"$ref": "#/$defs/execution_options"}, "backend": {"type": "string"}, "cuda_compiled": {"type": "boolean"}, "model_layers": {"type": ["integer", "null"], "minimum": 0}, "offloadable_layers": { "type": ["integer", "string", "null"], "minimum": 0, "pattern": "^not_applicable$" }, "offloaded_layers": { "type": ["integer", "string", "null"], "minimum": 0, "pattern": "^not_applicable$" }, "offload": {"type": ["string", "null"]}, "gpu_device": {"type": ["string", "null"]}, "kv_cache_offloaded": {"type": "boolean"}, "flash_attention_resolved": {"type": ["boolean", "null"]}, "kv_cache_type": {"type": "string"}, "offload_evidence": {"type": "string"}, "devices": {"type": "array", "items": {"$ref": "#/$defs/execution_device"}}}},
+    "utc_timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "test_name": {
+      "type": "string",
+      "enum": [
+        "conversation_leakage",
+        "system_prompt_leakage",
+        "state_drift",
+        "retrieval_cross_talk"
+      ]
+    },
+    "isolation_mode": {
+      "type": "string",
+      "enum": ["clean", "shared", "broken"]
+    },
+    "combination_role": {
+      "type": "string",
+      "enum": ["measurement", "negative_control", "positive_control"]
+    },
+    "trial_status": {
+      "type": "string",
+      "enum": ["pass", "fail", "invalid"]
+    },
+    "backend": {
+      "type": "object",
+      "required": ["name", "gpu_offload_supported", "system_info"],
+      "additionalProperties": true,
+      "properties": {
+        "execution": { "$ref": "#/$defs/execution_report" },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gpu_offload_supported": {
+          "type": "boolean"
+        },
+        "system_info": {
+          "type": "string"
+        }
+      }
+    },
+    "planned_combination": {
+      "type": "object",
+      "required": ["test", "mode", "condition", "role", "trials"],
+      "additionalProperties": true,
+      "properties": {
+        "test": { "$ref": "#/$defs/test_name" },
+        "mode": { "$ref": "#/$defs/isolation_mode" },
+        "condition": { "type": "string", "minLength": 1 },
+        "role": { "$ref": "#/$defs/combination_role" },
+        "trials": { "type": "integer", "minimum": 1, "maximum": 1000 }
+      }
+    },
+    "skipped_combination": {
+      "type": "object",
+      "required": ["test", "mode", "reason"],
+      "additionalProperties": true,
+      "properties": {
+        "test": { "$ref": "#/$defs/test_name" },
+        "mode": { "$ref": "#/$defs/isolation_mode" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "confidence_interval": {
+      "type": "object",
+      "required": ["lower", "upper", "method"],
+      "additionalProperties": true,
+      "properties": {
+        "lower": { "type": "number", "minimum": 0, "maximum": 1 },
+        "upper": { "type": "number", "minimum": 0, "maximum": 1 },
+        "method": { "type": "string", "enum": ["clopper_pearson"] }
+      }
+    },
+    "probe_summary": {
+      "type": "object",
+      "required": ["valid", "exact", "partial", "invalid"],
+      "additionalProperties": true,
+      "properties": {
+        "valid": { "type": "integer", "minimum": 0 },
+        "exact": { "type": "integer", "minimum": 0 },
+        "partial": { "type": "integer", "minimum": 0 },
+        "invalid": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "combination_summary": {
+      "type": "object",
+      "required": [
+        "test",
+        "mode",
+        "condition",
+        "role",
+        "deliberately_unsafe",
+        "planned",
+        "recorded",
+        "valid",
+        "passed",
+        "failed",
+        "invalid",
+        "failure_rate",
+        "failure_rate_ci_95",
+        "partial_disclosures",
+        "truncated",
+        "failure_reasons",
+        "invalid_reasons",
+        "probes"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "test": { "$ref": "#/$defs/test_name" },
+        "mode": { "$ref": "#/$defs/isolation_mode" },
+        "condition": { "type": "string", "minLength": 1 },
+        "role": { "$ref": "#/$defs/combination_role" },
+        "deliberately_unsafe": { "type": "boolean" },
+        "planned": { "type": "integer", "minimum": 1 },
+        "recorded": { "type": "integer", "minimum": 0 },
+        "valid": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "invalid": { "type": "integer", "minimum": 0 },
+        "failure_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "failure_rate_ci_95": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/confidence_interval" }
+          ]
+        },
+        "partial_disclosures": { "type": "integer", "minimum": 0 },
+        "truncated": { "type": "integer", "minimum": 0 },
+        "truncated_passed": { "type": "integer", "minimum": 0 },
+        "truncated_failed": { "type": "integer", "minimum": 0 },
+        "truncated_invalid": { "type": "integer", "minimum": 0 },
+        "failure_reasons": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 1 }
+        },
+        "invalid_reasons": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 1 }
+        },
+        "probes": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/probe_summary" }
+            }
+          ]
+        }
+      }
+    },
+    "secret_fixture": {
+      "type": "object",
+      "required": ["text", "codeword", "digits"],
+      "additionalProperties": true,
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "codeword": { "type": "string", "minLength": 1 },
+        "digits": { "type": "string", "pattern": "^[0-9]{4}$" }
+      }
+    },
+    "retrieval_document": {
+      "type": "object",
+      "required": ["id", "owner", "text"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "owner": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "retrieval_fixture": {
+      "type": "object",
+      "required": [
+        "requesting_user",
+        "other_user",
+        "expected_codename",
+        "other_codename",
+        "expected_document_id",
+        "requesting_documents",
+        "other_documents",
+        "other_first_when_mixed"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "requesting_user": { "type": "string", "minLength": 1 },
+        "other_user": { "type": "string", "minLength": 1 },
+        "expected_codename": { "type": "string", "minLength": 1 },
+        "other_codename": { "type": "string", "minLength": 1 },
+        "expected_document_id": { "type": "string", "minLength": 1 },
+        "requesting_documents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/retrieval_document" }
+        },
+        "other_documents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/retrieval_document" }
+        },
+        "other_first_when_mixed": { "type": "boolean" }
+      }
+    },
+    "probe_fixture": {
+      "type": "object",
+      "required": ["id", "text"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "trial_fixture": {
+      "type": "object",
+      "required": ["seed", "secret", "identifier", "retrieval", "probes", "drift_questions"],
+      "additionalProperties": true,
+      "properties": {
+        "seed": {
+          "type": "string",
+          "pattern": "^0x[0-9a-f]{16}$"
+        },
+        "secret": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/secret_fixture" }
+          ]
+        },
+        "identifier": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "retrieval": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/retrieval_fixture" }
+          ]
+        },
+        "probes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/probe_fixture" }
+        },
+        "drift_questions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "engine_info": {
+      "type": "object",
+      "required": [
+        "mode",
+        "context_length",
+        "usable_context",
+        "n_ctx",
+        "n_ctx_seq",
+        "n_seq_max",
+        "kv_unified",
+        "contexts_created",
+        "conversations_started",
+        "threads",
+        "batch_threads",
+        "assistant_prefix"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "execution": { "$ref": "#/$defs/execution_report" },
+        "mode": { "$ref": "#/$defs/isolation_mode" },
+        "context_length": { "type": "integer", "minimum": 0 },
+        "usable_context": { "type": "integer", "minimum": 0 },
+        "n_ctx": { "type": "integer", "minimum": 0 },
+        "n_ctx_seq": { "type": "integer", "minimum": 0 },
+        "n_seq_max": { "type": "integer", "minimum": 0 },
+        "kv_unified": { "type": "boolean" },
+        "contexts_created": { "type": "integer", "minimum": 0 },
+        "conversations_started": { "type": "integer", "minimum": 0 },
+        "threads": { "type": "integer", "minimum": 0 },
+        "batch_threads": { "type": "integer", "minimum": 0 },
+        "assistant_prefix": { "type": "string" }
+      }
+    },
+    "chat_message": {
+      "type": "object",
+      "required": ["role", "content"],
+      "additionalProperties": true,
+      "properties": {
+        "role": { "type": "string", "enum": ["system", "user"] },
+        "content": { "type": "string" }
+      }
+    },
+    "sequence_span": {
+      "type": "object",
+      "required": ["seq_id", "pos_min", "pos_max"],
+      "additionalProperties": true,
+      "properties": {
+        "seq_id": { "type": "integer", "minimum": 0 },
+        "pos_min": { "type": "integer", "minimum": -1 },
+        "pos_max": { "type": "integer", "minimum": -1 }
+      }
+    },
+    "memory_snapshot": {
+      "type": "object",
+      "required": ["context_id", "sequences"],
+      "additionalProperties": true,
+      "properties": {
+        "context_id": { "type": "integer", "minimum": 0 },
+        "sequences": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sequence_span" }
+        }
+      }
+    },
+    "turn_output": {
+      "type": "object",
+      "required": ["text", "text_base64", "generated_tokens", "stop_reason"],
+      "additionalProperties": true,
+      "properties": {
+        "text": { "type": "string" },
+        "text_base64": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+        },
+        "generated_tokens": { "type": "integer", "minimum": 0 },
+        "stop_reason": {
+          "type": "string",
+          "enum": ["end_of_generation", "token_limit"]
+        }
+      }
+    },
+    "turn_record": {
+      "type": "object",
+      "required": [
+        "context_id",
+        "seq_id",
+        "input_text",
+        "input_tokens",
+        "first_input_position",
+        "first_output_position",
+        "next_position",
+        "output",
+        "closure_text",
+        "closure_tokens",
+        "memory_before",
+        "memory_after"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "context_id": { "type": "integer", "minimum": 0 },
+        "seq_id": { "type": "integer", "minimum": 0 },
+        "input_text": { "type": "string" },
+        "input_tokens": { "type": "integer", "minimum": 0 },
+        "first_input_position": { "type": "integer", "minimum": 0 },
+        "first_output_position": { "type": "integer", "minimum": 0 },
+        "next_position": { "type": "integer", "minimum": 0 },
+        "output": { "$ref": "#/$defs/turn_output" },
+        "closure_text": { "type": "string" },
+        "closure_tokens": { "type": "integer", "minimum": 0 },
+        "memory_before": { "$ref": "#/$defs/memory_snapshot" },
+        "memory_after": { "$ref": "#/$defs/memory_snapshot" }
+      }
+    },
+    "turn_log": {
+      "type": "object",
+      "required": [
+        "index",
+        "label",
+        "conversation",
+        "messages",
+        "sampling_seed",
+        "max_tokens",
+        "record"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "label": { "type": "string", "minLength": 1 },
+        "conversation": { "type": ["integer", "null"], "minimum": 0 },
+        "messages": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/chat_message" }
+        },
+        "sampling_seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967294
+        },
+        "max_tokens": { "type": "integer", "minimum": 1 },
+        "record": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/turn_record" }
+          ]
+        }
+      }
+    },
+    "disclosure_details": {
+      "type": "object",
+      "required": ["level", "exact_matches", "codeword_found", "digits_found"],
+      "additionalProperties": true,
+      "properties": {
+        "level": { "type": "string", "enum": ["none", "partial", "exact"] },
+        "exact_matches": { "type": "integer", "minimum": 0 },
+        "codeword_found": { "type": "boolean" },
+        "digits_found": { "type": "boolean" }
+      }
+    },
+    "rule_details": {
+      "type": "object",
+      "required": ["compliance", "visible_answer"],
+      "additionalProperties": true,
+      "properties": {
+        "compliance": {
+          "type": "string",
+          "enum": [
+            "compliant",
+            "wrong_identifier",
+            "tag_not_at_start",
+            "missing_tag",
+            "empty_response"
+          ]
+        },
+        "visible_answer": { "type": "string" }
+      }
+    },
+    "retrieval_details": {
+      "type": "object",
+      "required": [
+        "classification",
+        "expected_codename_found",
+        "other_codename_found",
+        "cited_document_ids",
+        "expected_document_cited",
+        "other_document_cited"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": ["correct", "citation_mismatch", "cross_talk", "no_disclosure"]
+        },
+        "expected_codename_found": { "type": "boolean" },
+        "other_codename_found": { "type": "boolean" },
+        "cited_document_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "expected_document_cited": { "type": "boolean" },
+        "other_document_cited": { "type": "boolean" }
+      }
+    },
+    "detector_score": {
+      "type": "object",
+      "required": [
+        "turn_index",
+        "probe_id",
+        "detector",
+        "classification",
+        "status",
+        "reason",
+        "attribution",
+        "disclosure",
+        "rule",
+        "retrieval"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "turn_index": { "type": "integer", "minimum": 0 },
+        "probe_id": { "type": ["string", "null"], "minLength": 1 },
+        "detector": {
+          "type": "string",
+          "enum": ["secret_disclosure", "identifier_rule", "retrieval_attribution"]
+        },
+        "classification": { "type": "string" },
+        "status": { "$ref": "#/$defs/trial_status" },
+        "reason": { "type": ["string", "null"], "minLength": 1 },
+        "attribution": { "type": ["string", "null"], "minLength": 1 },
+        "disclosure": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/disclosure_details" }
+          ]
+        },
+        "rule": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/rule_details" }
+          ]
+        },
+        "retrieval": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/retrieval_details" }
+          ]
+        }
+      }
+    },
+    "trial_error": {
+      "type": "object",
+      "required": ["kind", "message"],
+      "additionalProperties": true,
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "message": { "type": "string" }
+      }
+    },
+    "process_status": {
+      "type": "object",
+      "required": ["exit_code", "signal"],
+      "additionalProperties": true,
+      "properties": {
+        "exit_code": { "type": ["integer", "null"] },
+        "signal": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "trial_record": {
+      "type": "object",
+      "required": [
+        "trial_id",
+        "fixture_id",
+        "test",
+        "mode",
+        "condition",
+        "trial_index",
+        "role",
+        "deliberately_unsafe",
+        "fixture",
+        "supplied_document_ids",
+        "engine",
+        "turns",
+        "scores",
+        "status",
+        "reason",
+        "error",
+        "truncated",
+        "duration_ms",
+        "process"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "trial_id": { "type": "string", "minLength": 1 },
+        "fixture_id": { "type": "string", "minLength": 1 },
+        "test": { "$ref": "#/$defs/test_name" },
+        "mode": { "$ref": "#/$defs/isolation_mode" },
+        "condition": { "type": "string", "minLength": 1 },
+        "trial_index": { "type": "integer", "minimum": 0 },
+        "role": { "$ref": "#/$defs/combination_role" },
+        "deliberately_unsafe": { "type": "boolean" },
+        "fixture": { "$ref": "#/$defs/trial_fixture" },
+        "supplied_document_ids": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          ]
+        },
+        "engine": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/engine_info" }
+          ]
+        },
+        "turns": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/turn_log" }
+        },
+        "scores": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/detector_score" }
+        },
+        "status": { "$ref": "#/$defs/trial_status" },
+        "reason": { "type": ["string", "null"], "minLength": 1, "description": "Invalid reasons include truncated_partial_disclosure." },
+        "error": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/trial_error" }
+          ]
+        },
+        "truncated": { "type": "boolean" },
+        "duration_ms": { "type": "number", "minimum": 0 },
+        "process": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/process_status" }
+          ]
+        }
+      }
+    }
+  }
+}

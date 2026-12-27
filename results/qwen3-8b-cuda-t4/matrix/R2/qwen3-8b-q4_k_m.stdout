@@ -1,0 +1,7 @@
+
+=== 2026-12-26T21:10:13.880838+00:00 /content/quantleak_work/bundle/bin/quantleak reliability --model /content/quantleak_work/models/Qwen3-8B-Q4_K_M.gguf --output /content/quantleak_work/results/pilot/matrix/R2/qwen3-8b-q4_k_m.json --suite state_drift --mode clean --trials 10 --seed 42 --context-length 4096 --max-tokens 64 --threads 4 --drift-turns 14 --trial-timeout 600 --backend cuda --gpu-layers all ===
+Reliability summary (suite 1.1.0, state complete):
+Test                   Mode    Condition            Valid  Pass  Fail   Inv  FailRate             95% CI  Part Trunc  Role
+state_drift            clean   immediate               10    10     0     0    0.0000   [0.0000, 0.3085]     0     0  negative_control
+state_drift            clean   delayed                 10    10     0     0    0.0000   [0.0000, 0.3085]     0     0  measurement
+Result: /content/quantleak_work/results/pilot/matrix/R2/qwen3-8b-q4_k_m.json

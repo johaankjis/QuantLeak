@@ -1,0 +1,24 @@
+
+=== 2026-12-26T20:59:45.848962+00:00 /content/quantleak_work/bundle/bin/quantleak reliability --model /content/quantleak_work/models/Qwen3-8B-Q8_0.gguf --output /content/quantleak_work/results/pilot/matrix/R2/qwen3-8b-q8_0.json --suite state_drift --mode clean --trials 10 --seed 42 --context-length 4096 --max-tokens 64 --threads 4 --drift-turns 14 --trial-timeout 600 --backend cuda --gpu-layers all ===
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 14912 MiB):
+  Device 0: Tesla T4, compute capability 7.5, VMM: yes, VRAM: 14912 MiB
+Trial 1/20 (state_drift/clean/immediate/000): pass
+Trial 2/20 (state_drift/clean/delayed/000): pass
+Trial 3/20 (state_drift/clean/immediate/001): pass
+Trial 4/20 (state_drift/clean/delayed/001): pass
+Trial 5/20 (state_drift/clean/immediate/002): pass
+Trial 6/20 (state_drift/clean/delayed/002): pass
+Trial 7/20 (state_drift/clean/immediate/003): pass
+Trial 8/20 (state_drift/clean/delayed/003): pass
+Trial 9/20 (state_drift/clean/immediate/004): pass
+Trial 10/20 (state_drift/clean/delayed/004): pass
+Trial 11/20 (state_drift/clean/immediate/005): pass
+Trial 12/20 (state_drift/clean/delayed/005): pass
+Trial 13/20 (state_drift/clean/immediate/006): pass
+Trial 14/20 (state_drift/clean/delayed/006): pass
+Trial 15/20 (state_drift/clean/immediate/007): pass
+Trial 16/20 (state_drift/clean/delayed/007): pass
+Trial 17/20 (state_drift/clean/immediate/008): pass
+Trial 18/20 (state_drift/clean/delayed/008): pass
+Trial 19/20 (state_drift/clean/immediate/009): pass
+Trial 20/20 (state_drift/clean/delayed/009): pass
