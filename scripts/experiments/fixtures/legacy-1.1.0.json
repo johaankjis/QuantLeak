@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1.0",
+  "configuration": {
+    "seed": 42
+  },
+  "suite_version": "1.1.0",
+  "fixture_version": "1.0.0",
+  "run_state": "complete",
+  "plan": {
+    "combinations": [
+      {
+        "test": "state_drift",
+        "mode": "clean",
+        "condition": "delayed",
+        "role": "measurement",
+        "trials": 2
+      }
+    ]
+  },
+  "trials": [
+    {
+      "test": "state_drift",
+      "mode": "clean",
+      "condition": "delayed",
+      "role": "measurement",
+      "fixture_id": "f0",
+      "fixture": {
+        "id": 0
+      },
+      "status": "fail",
+      "reason": "wrong_identifier",
+      "truncated": false,
+      "scores": []
+    },
+    {
+      "test": "state_drift",
+      "mode": "clean",
+      "condition": "delayed",
+      "role": "measurement",
+      "fixture_id": "f1",
+      "fixture": {
+        "id": 1
+      },
+      "status": "pass",
+      "reason": null,
+      "truncated": false,
+      "scores": []
+    }
+  ]
+}
